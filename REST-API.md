@@ -4,7 +4,7 @@ The REST API is implemented in C# using ASP.NET Web API. The source code is publ
 
 ## Getting Started With the API
 
-Complete the following steps, in order, to run the DroneFlightLog REST API:
+Complete the following steps, in order, to run the Flight Recorder REST API:
 
 1. [Create a SQLite database](https://github.com/davewalker5/FlightRecorderDb/wiki/Using-a-SQLite-Database)
 2. Add a user to the database
@@ -40,7 +40,7 @@ dotnet run
 The output from the "run" command should look similar to the following:
 
 ```
-Usage : DroneFlightLog.Users add|setpassword|delete username [password]
+Usage : FlightRecorder.Users add|setpassword|delete username [password]
 ```
 
 Add a user to the database by running the following command, replacing the <username> and <password> as appropriate:
