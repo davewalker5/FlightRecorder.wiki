@@ -18,9 +18,9 @@ Step 1 is described in separate pages on this Wiki. Steps 2-5 are described belo
 
 To use the REST service, it's necessary to authenticate with it so there is a requirement for there to be at least one registered user in database.
 
-The [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb) repository includes a user management tool that allows you to add users, change their passwords and remove users from the command line.
+The [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb) repository includes a database management tool that allows you to add users, change their passwords and remove users from the command line.
 
-To use the tool, first edit the "appsettings.json" file in the "FlightRecorder.Users" folder and set the location of the database to that used in step 1, above:
+To use the tool, first edit the "appsettings.json" file in the "FlightRecorder.Manager" folder and set the location of the database to that used in step 1, above:
 
 ```json
 {
@@ -30,7 +30,7 @@ To use the tool, first edit the "appsettings.json" file in the "FlightRecorder.U
 }
 ```
 
-Open a terminal window, change to your working copy of the FlightRecorder.Users project and enter the following commands to build the project and show its "usage" message:
+Open a terminal window, change to your working copy of the FlightRecorder.Manager project and enter the following commands to build the project and show its "usage" message:
 
 ```
 dotnet build
@@ -40,7 +40,14 @@ dotnet run
 The output from the "run" command should look similar to the following:
 
 ```
-Usage : FlightRecorder.Users add|setpassword|delete username [password]
+Flight Recorder Database Management 1.0.0.0
+Usage:
+[1] FlightRecorder.Manager add username password
+[2] FlightRecorder.Manager setpassword username password
+[3] FlightRecorder.Manager delete username
+[4] FlightRecorder.Manager import csv_file_path
+[5] FlightRecorder.Manager export csv_file_path
+[6] FlightRecorder.Manager update
 ```
 
 Add a user to the database by running the following command, replacing the <username> and <password> as appropriate:
@@ -52,7 +59,7 @@ dotnet run -- add <username> <password>
 The output should be similar to the following:
 
 ```
-Flight Recorder User Management 1.0.0.0
+Flight Recorder Database Management 1.0.0.0
 Added user <username>
 ```
 
