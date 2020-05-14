@@ -24,9 +24,8 @@ It has the following ancillary repos:
 | FlightRecorder.BusinessLogic | Class library | .NET Standard 2.1 | Business logic |
 | FlightRecorder.Data | Class library | .NET Standard 2.1 | Database contexts |
 | FlightRecorder.DataExchange | Class library | .NET Standard 2.1 | CSV import/export logic |
-| FlightRecorder.Migrations | Class library | .NET Standard 2.1 | Example application for creating the database using EF migrations |
+| FlightRecorder.Manager | Console | .NET Core 3.1 | Database management tool |
 | FlightRecorder.Tests | MS Test | .NET Core 3.1 | Unit Tests |
-| FlightRecorder.Users | Console | .NET Core 3.1 | User management tool |
 
 ## FlightRecorder.Api Project Structure
 
