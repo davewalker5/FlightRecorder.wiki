@@ -15,10 +15,9 @@ Prior to recording data in a SQLite database, you must ensure:
 * The database file has been created
 * The Entity Framework Core migrations have been run to set up the database tables required by the capture
 
-The easiest way to do this is to use a console application to run the migrations:
+The [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb) repository includes a database management tool that includes an option that completes the above actions for you.
 
-- Create a console application that references the FlightRecorder.Data library
-- Add an appsettings.json file with the following content:
+To use the tool, first edit the "appsettings.json" file in the "FlightRecorder.Manager" folder and set the location where you want the database to be created:
 
 ```json
 {
@@ -28,25 +27,38 @@ The easiest way to do this is to use a console application to run the migrations
 }
 ```
 
-- Where _path_ is the path to the folder where you wish the database to be written
-- Set the build action on the "appsettings.json" file to Content
-- Set the "copy to output" property on the "appsettings.json" file to "Always"
-- Add the following using statements to the Program.cs file of the application:
+Open a terminal window, change to your working copy of the FlightRecorder.Manager project and enter the following commands to build the project and show its "usage" message:
 
-```csharp
-using System;
-using FlightRecorder.Data;
-using Microsoft.EntityFrameworkCore;
+```
+dotnet build
+dotnet run
 ```
 
-- Add the following to the Main() method:
+The output from the "run" command should look similar to the following:
 
-```csharp
-FlightRecorderDbContext context = new FlightRecorderDbContextFactory().CreateDbContext(null);
-context.Database.Migrate();
+```
+Flight Recorder Database Management 1.0.0.0
+Usage:
+[1] FlightRecorder.Manager add username password
+[2] FlightRecorder.Manager setpassword username password
+[3] FlightRecorder.Manager delete username
+[4] FlightRecorder.Manager import csv_file_path
+[5] FlightRecorder.Manager export csv_file_path
+[6] FlightRecorder.Manager update
 ```
 
-- Compile and run the application to create the SQLite database at the specified _path_
+Create the database in the location specified in the appsettings.json file by running the following command:
+
+```
+dotnet run -- update
+```
+
+The output should be similar to the following:
+
+```
+Flight Recorder Database Management 1.0.0.0
+Applied the latest database migrations
+```
 
 ### Configuring Your Application Settings File
 
