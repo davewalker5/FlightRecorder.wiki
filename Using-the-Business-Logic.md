@@ -1,36 +1,40 @@
-## Implementation Overview
+## Overview
 
-The flight recorder database is implemented in C# and uses Entity Framework Core.
+The business logic is divided
 
-The FlightRecorder.Entities, FlightRecorder.BusinessLogic and FlightRecorder.Data namespaces includes the entities, interface definitions and business logic for reading and writing drone flight data. The business logic includes a "factory" class that is the sole entry point for applications wishing to use the business logic, exposing and co-ordinating the other business logic classes that are only visible internally.
+| Namespace                             | Contents                                       |
+| ------------------------------------- | ---------------------------------------------- |
+| FlightRecorder.BusinessLogic.Api      | External API integrations                      |
+| FlightRecorder.BusinessLogic.Config   | Common application settings reader             |
+| FlightRecorder.BusinessLogic.Database | Logic for reading from/writing to the database |
+| FlightRecorder.BusinessLogic.Factory  | Factory class for accessing the database logic |
+| FlightRecorder.BusinessLogic.Logging  | Logging implementation                         |
+| FlightRecorder.DataExchange.Export    | CSV-format data export logic                   |
+| FlightRecorder.DataExchange.Import    | CSV-format data import logic                   |
 
-## Business Logic
+## The Database Logic
 
-Internally, the logic for accessing the flight recorder data is implemented in a number of classes in the FlightRecorder.BusinessLogic.Logic namespace.
+### Database Management Classes
 
-These classes are marked as internal and for consuming applications the business logic is accessed using an instance of the FlightRecorderFactory class in the FlightRecorder.BsuinessLogic.Factory namespace.
+The logic for accessing the flight recorder data is implemented as a set of management classes, one per entity type, in the FlightRecorder.BusinessLogic.Database namespace.
 
-The factory class exposes the following properties:
+These classes are marked as internal and for consuming applications the database logic is accessed using an instance of the Flight Recorder "factory" class.
 
-| Property | Type | Comments |
-| --- | --- | --- |
-| Context | FlightRecorderDbContext | Database context passed to the factory  on instantiation |
-| Airlines | IAirlineManager | Exposes methods for reading and creating airlines |
-| Flights | IFlightManager | Exposes methods for reading and creating flights |
-| Manufacturers | IManufacturerManager | Exposes methods for reading and creating manufacturers |
-| Models | IModelManager | Exposes methods for reading and creating aircraft models |
-| Aircraft | IAircraftManager | Exposes methods for reading and creating aircraft |
-| Locations | ILocationManager | Exposes methods for reading and creating locations |
-| Sightings | ISightingManager | Exposes methods for reading and creating records of aircraft sightings |
-| Users | IUserManager | Exposes methods for authenticating and managing registered users of the application |
+### Database Factory
 
-## Creating a Flight Recorder Business Logic Factory
+The FlightRecorderFactory class in the FlightRecorder.BusinessLogic.Factory namespace implements a facade that exposes the database management classes via the interfaces they implement and co-ordinates their activity.
 
-* Reference the FlightRecorder.Entities library
-* Reference the FlightRecorder.BusinessLogic library
-* Reference the FlightRecorder.Data library
-* Create a database context
-* Create a Drone Flight Log Factory
+The factory is the sole entry point for applications wishing to use the business logic to read from/write to the database.
+
+Note that other logic - such as the external API integrations and data exchange logic - are not fronted by the factory class.
+
+### Creating a Flight Recorder Business Logic Factory
+
+- Reference the FlightRecorder.Entities library
+- Reference the FlightRecorder.BusinessLogic library
+- Reference the FlightRecorder.Data library
+- Create a database context
+- Create a Flight Recorder Factory
 
 The following are the using statements:
 
@@ -49,32 +53,32 @@ FlightRecorderFactory factory = new FlightRecorderFactory(context);
 
 Depending on your application, the context may be injected rather than being created using the context factory.
 
-## Reading Data
+### Reading Data
 
 By way of example, the following reads and displays a list of the second page of manufacturers from the database using a page size of 10:
 
 ```csharp
-IEnumerable<Manufacturer> entities = _factory.Manufacturers.List(null, 2, 10);
+var manufacturers = await factory.Manufacturers.List(null, 2, 10).ToListAsync();
 foreach (var manufacturer in manufacturers)
 {
     Console.WriteLine(manufacturer.Name);
 }
 ```
 
-## Writing Data
+### Writing Data
 
-Again, by  way of example, the following adds a new manufacturer to the database:
+Again, by way of example, the following adds a new manufacturer to the database:
 
 ```csharp
-Manufacturer manufacturer = factory.Manufacturers.Add("Airbus");
+var manufacturer = await factory.Manufacturers.AddAsync("Airbus");
 ```
 
 ## Exceptions
 
-The following custom exceptions may be thrown if an error condition is  encountered while using the business logic:
+The following custom exceptions may be thrown if an error condition is encountered while using the business logic:
 
-| Type | Meaning  |
-| --- | --- |
+| Type                         | Meaning                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------- |
 | InvalidRecordFormatException | A malformed CSV record has been found while attempting to import data using the data importer |
-| UserExistsException | An attempt has been made to create a user using a name that already exists |
-| UserNotFoundException | An attempt has been made to retrieve the record for a user that does not exist |
+| UserExistsException          | An attempt has been made to create a user using a name that already exists                    |
+| UserNotFoundException        | An attempt has been made to retrieve the record for a user that does not exist                |
