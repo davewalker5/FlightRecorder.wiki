@@ -75,6 +75,8 @@ Edit the "appsettings.json" file in the "FlightRecorder.Api" folder and set the 
 }
 ```
 
+Make sure the API key for the external APIs has been configured, as per the details in the section on [External API Configuration](https://github.com/davewalker5/FlightRecorderDb/wiki/External-API-Configuration).
+
 Open a terminal window, change to your working copy of the FlightRecorder.Api project, in the same folder as the \*.csproj file, and enter the following commands to build and run the service:
 
 ```bash
