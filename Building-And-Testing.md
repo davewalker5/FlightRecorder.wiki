@@ -12,7 +12,7 @@ This documentation demonstrates use of the .NET command line, rather than an IDE
 - Open a terminal window, change to the "src" folder of your working copy
 - Run the following:
 
-```
+```bash
 dotnet build FlightRecorderDb.sln
 ```
 
@@ -20,7 +20,7 @@ dotnet build FlightRecorderDb.sln
 
 To run the unit tests, open a terminal window, change to the "src" folder of your working copy of the [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb) repository and run the following:
 
-```
+```bash
 dotnet test FlightRecorderDb.sln
 ```
 
