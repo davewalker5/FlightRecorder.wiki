@@ -8,8 +8,6 @@ The core database is distributed as a set of repos and associated NuGet packages
 | [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb/) | [FlightRecorder.Data](https://www.nuget.org/packages/FlightRecorder.Data/)                   | Database contexts                           |
 | [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb/) | [FlightRecorder.DataExchange](https://www.nuget.org/packages/FlightRecorder.DataExchange/)   | Data exchange (CSV import and export) logic |
 | [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb/) | [FlightRecorder.Entities](https://www.nuget.org/packages/FlightRecorder.Entities/)           | Entity and interface declarations           |
-| [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb/) | N/A                                                                                          | Command line data management tool           |
-| [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb/) | N/A                                                                                          | Command line data management tool           |
 
 It has the following ancillary repos:
 
