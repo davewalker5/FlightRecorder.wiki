@@ -83,8 +83,8 @@ networks:
     driver: bridge
 ```
 
-The folder "C:\FlightRecorder\Data" should be replaced with the local folder that contains the Flight Recorder database, that must be called "flightrecorder.db".
+The folder "C:\FlightRecorder" should be replaced with the local folder that contains the Flight Recorder database, that must be called "flightrecorder.db".
 
-The path "C:\FlightRecorder\Data\rapidapi.key" should be replaced with the path to a text file containing the RapidAPI key, as per the instructions in the section on [external API integration](https://github.com/davewalker5/FlightRecorderDb/wiki/External-API-Integration).
+The path "C:\FlightRecorder\rapidapi.key" should be replaced with the path to a text file on the host containing the RapidAPI key, as per the instructions in the section on [external API integration](https://github.com/davewalker5/FlightRecorderDb/wiki/External-API-Integration).
 
 The local port, 8083, is the host port on which the UI will listen and should be replaced with a convenient free port number.
