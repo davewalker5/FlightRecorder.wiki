@@ -29,8 +29,7 @@ To use the tool, first edit the "appsettings.json" file in the "FlightRecorder.M
 
 Open a terminal window, change to your working copy of the FlightRecorder.Manager project and enter the following commands to build the project and show its "usage" message:
 
-```
-dotnet build
+```bash
 dotnet run
 ```
 
@@ -52,7 +51,7 @@ Usage:
 
 Create the database in the location specified in the appsettings.json file by running the following command:
 
-```
+```bash
 dotnet run -- update
 ```
 
