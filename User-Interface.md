@@ -73,8 +73,8 @@ services:
     image: davewalker5/flightrecorderapisqlite:latest
     restart: always
     volumes:
-      - C:\FlightRecorder\Data:/var/opt/flightrecorder.api-1.7.0.0/
-      - C:\FlightRecorder\Data\rapidapi.key:/opt/flightrecorder.api-1.7.0.0/rapidapi.key
+      - C:\FlightRecorder\:/var/opt/flightrecorder.api-1.7.0.0/
+      - C:\FlightRecorder\rapidapi.key:/opt/flightrecorder.api-1.7.0.0/rapidapi.key
     networks:
       - flightrecorder-network
 
