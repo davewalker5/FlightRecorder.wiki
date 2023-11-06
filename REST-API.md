@@ -32,8 +32,7 @@ To use the tool, first edit the "appsettings.json" file in the "FlightRecorder.M
 
 Open a terminal window, change to your working copy of the FlightRecorder.Manager project and enter the following commands to build the project and show its "usage" message:
 
-```
-dotnet build
+```bash
 dotnet run
 ```
 
@@ -55,7 +54,7 @@ Usage:
 
 Add a user to the database by running the following command, replacing the <username> and <password> as appropriate:
 
-```
+```bash
 dotnet run -- add <username> <password>
 ```
 
@@ -78,8 +77,7 @@ Edit the "appsettings.json" file in the "FlightRecorder.Api" folder and set the 
 
 Open a terminal window, change to your working copy of the FlightRecorder.Api project, in the same folder as the \*.csproj file, and enter the following commands to build and run the service:
 
-```
-dotnet build
+```bash
 dotnet run
 ```
 
@@ -125,10 +123,10 @@ Set up a request with the following properties:
 
 Set the Content-Type header to "application/json" and the body for the request to the following, substituting the username and password created above:
 
-```
+```json
 {
-    "username": "<username>",
-    "password": "<password>"
+  "username": "<username>",
+  "password": "<password>"
 }
 ```
 
