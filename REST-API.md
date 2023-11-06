@@ -40,14 +40,17 @@ dotnet run
 The output from the "run" command should look similar to the following:
 
 ```
-Flight Recorder Database Management 1.0.0.0
+Flight Recorder Database Management 1.5.0.0
+
 Usage:
+
 [1] FlightRecorder.Manager add username password
 [2] FlightRecorder.Manager setpassword username password
 [3] FlightRecorder.Manager delete username
-[4] FlightRecorder.Manager import csv_file_path
-[5] FlightRecorder.Manager export csv_file_path
+[4] FlightRecorder.Manager import airports|sightings csv_file_path
+[5] FlightRecorder.Manager export sightings|airports|airlines|locations|manufacturers|flights csv_file_path
 [6] FlightRecorder.Manager update
+[7] FlightRecorder.Manager lookup flight|airport|aircraft
 ```
 
 Add a user to the database by running the following command, replacing the <username> and <password> as appropriate:
@@ -59,7 +62,7 @@ dotnet run -- add <username> <password>
 The output should be similar to the following:
 
 ```
-Flight Recorder Database Management 1.0.0.0
+Flight Recorder Database Management 1.5.0.0
 Added user <username>
 ```
 
@@ -73,7 +76,7 @@ Edit the "appsettings.json" file in the "FlightRecorder.Api" folder and set the 
 }
 ```
 
-Open a terminal window, change to your working copy of the FlightRecorder.Api project and enter the following commands to build and run the service:
+Open a terminal window, change to your working copy of the FlightRecorder.Api project, in the same folder as the \*.csproj file, and enter the following commands to build and run the service:
 
 ```
 dotnet build
@@ -83,16 +86,22 @@ dotnet run
 The output from the "run" command should be similar to the following:
 
 ```
-info: Microsoft.Hosting.Lifetime[0]
+info: FlightRecorder.Api.Services.BackgroundQueueProcessor[0]
+      BackgroundQueueProcessor<SightingsExportWorkItem> starting
+info: FlightRecorder.Api.Services.BackgroundQueueProcessor[0]
+      BackgroundQueueProcessor<AirportsExportWorkItem> starting
+info: FlightRecorder.Api.Services.BackgroundQueueProcessor[0]
+      BackgroundQueueProcessor<ReportExportWorkItem> starting
+info: Microsoft.Hosting.Lifetime[14]
       Now listening on: https://localhost:5001
-info: Microsoft.Hosting.Lifetime[0]
+info: Microsoft.Hosting.Lifetime[14]
       Now listening on: http://localhost:5000
 info: Microsoft.Hosting.Lifetime[0]
       Application started. Press Ctrl+C to shut down.
 info: Microsoft.Hosting.Lifetime[0]
       Hosting environment: Development
 info: Microsoft.Hosting.Lifetime[0]
-      Content root path: /src/FlightRecorder.Api
+      Content root path: C:\FlightRecorder.Api\FlightRecorder.Api
 ```
 
 ## View the API Documentation
@@ -105,14 +114,14 @@ The API documentation should be displayed.
 
 ## Authenticate with the Service
 
-I use [Postman](https://www.postman.com) to send requests to the service and view the responses during development but any REST development tool can be used.
+Any REST development tool, such as [Insomnia](https://insomnia.rest/) or [Postman](https://www.postman.com), can be used to send requests to the service and view the responses during development.
 
 Set up a request with the following properties:
 
-| Property | Value |
-| --- | --- |
-| Verb | POST |
-| URL | https://localhost:5001/users/authenticate |
+| Property | Value                                     |
+| -------- | ----------------------------------------- |
+| Verb     | POST                                      |
+| URL      | https://localhost:5001/users/authenticate |
 
 Set the Content-Type header to "application/json" and the body for the request to the following, substituting the username and password created above:
 
@@ -125,7 +134,7 @@ Set the Content-Type header to "application/json" and the body for the request t
 
 Send the request. The response should be "200 OK" with the response body containing the JWT authentication token.
 
-With Postman, the token can be sent with subsequent requests using the  "Authorisation" tab, setting the type to "Bearer Token" and the "Token" to the JWT token returned by the service.
+With Postman, the token can be sent with subsequent requests using the "Authorisation" tab, setting the type to "Bearer Token" and the "Token" to the JWT token returned by the service.
 
 ## Docker
 
