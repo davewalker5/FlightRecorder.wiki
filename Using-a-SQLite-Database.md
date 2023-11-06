@@ -12,8 +12,8 @@ FlightRecorder.Data
 
 Prior to recording data in a SQLite database, you must ensure:
 
-* The database file has been created
-* The Entity Framework Core migrations have been run to set up the database tables required by the capture
+- The database file has been created
+- The Entity Framework Core migrations have been run to set up the database tables required by the capture
 
 The [FlightRecorderDb](https://github.com/davewalker5/FlightRecorderDb) repository includes a database management tool that includes an option that completes the above actions for you.
 
@@ -37,14 +37,17 @@ dotnet run
 The output from the "run" command should look similar to the following:
 
 ```
-Flight Recorder Database Management 1.0.0.0
+Flight Recorder Database Management 1.5.0.0
+
 Usage:
+
 [1] FlightRecorder.Manager add username password
 [2] FlightRecorder.Manager setpassword username password
 [3] FlightRecorder.Manager delete username
-[4] FlightRecorder.Manager import csv_file_path
-[5] FlightRecorder.Manager export csv_file_path
+[4] FlightRecorder.Manager import airports|sightings csv_file_path
+[5] FlightRecorder.Manager export sightings|airports|airlines|locations|manufacturers|flights csv_file_path
 [6] FlightRecorder.Manager update
+[7] FlightRecorder.Manager lookup flight|airport|aircraft
 ```
 
 Create the database in the location specified in the appsettings.json file by running the following command:
@@ -56,7 +59,7 @@ dotnet run -- update
 The output should be similar to the following:
 
 ```
-Flight Recorder Database Management 1.0.0.0
+Flight Recorder Database Management 1.5.0.0
 Applied the latest database migrations
 ```
 
