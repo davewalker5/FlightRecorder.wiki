@@ -50,6 +50,8 @@ Usage:
 [7] FlightRecorder.Manager lookup flight|airport|aircraft
 ```
 
+Note that all the examples, below, assume the application is being run from the working copy of the FlightRecorder.Manager project.
+
 ## User Management
 
 The section on [using a SQLite database](https://github.com/davewalker5/FlightRecorderDb/wiki/Using-A-SQLite-Database) includes instructions on how to add users to the database.
@@ -58,7 +60,27 @@ Changing an existing user's password and deleting an existing user are similar, 
 
 ## DataExchange
 
-TBC
+Import of data from CSV-format files is covered in the section on [CSV Import](https://github.com/davewalker5/FlightRecorderDb/wiki/CSV-Import).
+
+Data can be exported using the syntax shown in the example output, above:
+
+- The "export" option is specified
+- It requires two further arguments:
+  - The data to be exported, specified as one of the options listed in the example output, above
+  - The path to a CSV file to export the data to
+
+For example, the following will export all sightings in the database:
+
+```bash
+dotnet run -- export sightings my-sightings.csv
+```
+
+The output will look something like this:
+
+```
+Flight Recorder Database Management 1.5.0.0
+Exporting sightings to my-sightings.csv
+```
 
 ## Migration Management
 
