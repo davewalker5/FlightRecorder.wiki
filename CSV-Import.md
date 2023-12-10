@@ -43,3 +43,33 @@ dotnet run -- export sightings <sightings.csv>
 - If an aircraft, airline, flight, manufacturer or model already exists, those records will be used in the new sighting data rather than creating duplicate records
 
 ## Airport IATA Codes
+
+### Format
+
+- The following illustrates the format in which sightings are exported
+- It is also the format required for import of sightings from CSV files:
+
+```
+Code,Name,Country
+"LON","London Metropolitan Area","United Kingdom"
+"LCY","London - City Airport","United Kingdom"
+"LGW","London - Gatwick","United Kingdom"
+"LHR","London - Heathrow","United Kingdom"
+"LTN","London - Luton","United Kingdom"
+"STN","London - Stansted","United Kingdom"
+```
+
+- All fields are mandatory
+
+### Import Airport Details Using the Command Line Tool
+
+- To use the command line tool to import airport details, first build the tool as described in the "Command Line Tool" section of the Wiki
+- Then import them using the following command line:
+
+```bash
+dotnet run -- export airports <airports.csv>
+```
+
+- Where "airports.csv" is the path to the file containing the sightings in CSV format, as described above
+- The data is appended to any existing data in the database
+- If a country or airport already exist, those entries are reused rather than being duplicated
