@@ -10,6 +10,8 @@ To run the Flight Recorder UI and the associated Web Service in Docker:
 - Create a folder to contain the key files, database and Docker Compose file
 - Create a database in that folder using the instructions in the "Database" section
 - Create a user in the database using the instructions in the "Database" section
+- Populate the country and airport lookup information using the instructions in the "Database" section
+- Optionally, import a set of airport IATA code definitions
 - Create the RapidAPI key file and Docker Compose file in that folder, as described below
 - Create an "Export" folder to hold exported sightings
 - Create an "Export\Airports" folder to hold exported airport IATA code lists
