@@ -118,3 +118,13 @@ The output should be similar to the following:
 Flight Recorder Database Management 1.5.0.0
 Applied the latest database migrations
 ```
+
+### Airport IATA Codes
+
+- When entering sighting details, the application expects the embarkation and destination airport IATA codes to be in the database
+- If not, then a validation error is generated when attempting to enter the flight details
+- Airport IATA codes can be populated in one of two ways:
+  - Manually, via the data maintenance pages ("Data Maintenance > Countries" and "Data Maintenance > Airports")
+  - Using the command line tool to upload a CSV file containing the codes
+- The second option is more convenient as it can be used to set up the airport codes for which flights are likely to be encountered, initially
+- Data import is covered in the section on "CSV Import"
