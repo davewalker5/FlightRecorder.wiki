@@ -46,8 +46,8 @@ dotnet run -- export sightings <sightings.csv>
 
 ### Format
 
-- The following illustrates the format in which sightings are exported
-- It is also the format required for import of sightings from CSV files:
+- The following illustrates the format in which airport details are exported
+- It is also the format required for import of airport details from CSV files:
 
 ```
 Code,Name,Country
