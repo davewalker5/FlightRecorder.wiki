@@ -1,19 +1,21 @@
-## Flight Recorder API
+- The Flight Recorder REST API and Flight Recorder Manager command line tool use similar application configuration files, with common settings as indicated below
 
-### General Settings and Database Connection String
+## General Settings and Database Connection String
 
-| Section             | Key                 | Purpose                                                                 |
-| ------------------- | ------------------- | ----------------------------------------------------------------------- |
-| ApplicationSettings | LogFile             | Path and name of the log file. If this is blank, no log file is created |
-| ApplicationSettings | MinimumLogLevel     | Minimum message severity to log (Debug, Info, Warning or Error)         |
-| ApplicationSettings | SightingsExportPath | Path to the folder where sightings exports are written                  |
-| ApplicationSettings | AirportsExportPath  | Path to the folder where airport IATA code exports are written          |
-| ApplicationSettings | ReportsExportPath   | Path to the folder where report exports are written                     |
-| ApplicationSettings | ApiEndpoints        | Set of endpoint definitions for external APIs                           |
-| ApplicationSettings | ApiServiceKeys      | Set of API key definitions for external APIs                            |
-| ConnectionStrings   | FlightRecorderDB    | SQLite connection string for the database                               |
+- The following table summarises the
 
-### External API Configuration
+| Section             | Key                 | Applies To | Purpose                                                                 |
+| ------------------- | ------------------- | ---------- | ----------------------------------------------------------------------- |
+| ApplicationSettings | LogFile             | Both       | Path and name of the log file. If this is blank, no log file is created |
+| ApplicationSettings | MinimumLogLevel     | Both       | Minimum message severity to log (Debug, Info, Warning or Error)         |
+| ApplicationSettings | SightingsExportPath | API        | Path to the folder where sightings exports are written                  |
+| ApplicationSettings | AirportsExportPath  | API        | Path to the folder where airport IATA code exports are written          |
+| ApplicationSettings | ReportsExportPath   | API        | Path to the folder where report exports are written                     |
+| ApplicationSettings | ApiEndpoints        | Both       | Set of endpoint definitions for external APIs                           |
+| ApplicationSettings | ApiServiceKeys      | Both       | Set of API key definitions for external APIs                            |
+| ConnectionStrings   | FlightRecorderDB    | Both       | SQLite connection string for the database                               |
+
+## External API Configuration
 
 - The command line tool and web service include integration with the AeroDataBox public API for flight, airport and aircraft details lookup:
 
@@ -28,7 +30,7 @@
 | ApplicationSettings | ApiEndpoints   | A list of endpoint definitions, each containing the endpoint type, service and endpoint URL |
 | ApplicationSettings | ApiServiceKeys | A list of entries mapping each service to the API key needed to access that service         |
 
-### ApiEndpoint Definitions
+## ApiEndpoint Definitions
 
 - An example API endpoint definition is shown below:
 
@@ -47,3 +49,5 @@
 | Flight   | Endpoint used to retrieve flight details given a flight number and, optionally, a date                  |
 | Airport  | Endpoint used to retrieve airport details given an airport IATA code                                    |
 | Aircraft | Endpoint used to retrieve aircraft details given an aircraft registration number or 24-bit ICAO address |
+
+## Flight Recorder Manager Command Line Tool
