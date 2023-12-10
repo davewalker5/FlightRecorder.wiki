@@ -3,7 +3,7 @@
 - The following illustrates the format in which sightings are exported
 - It is also the format required for import of sightings from CSV files:
 
-```CSV
+```
 Flight,Airline,Registration,Serial Number,Manufacturer,Type,Age,From,To,Height,Date,Location
 "KL713","KLM","PH-BQG","32704","Boeing","777-206(ER)","18","AMS","PBM","34000","08/12/2023","Abingdon"
 "KL758","KLM","PH-BKG","42508","Boeing","787-10 Dreamliner","3","PTY","AMS","39000","08/12/2023","Abingdon"
@@ -20,7 +20,10 @@ Flight,Airline,Registration,Serial Number,Manufacturer,Type,Age,From,To,Height,D
   - Type
 - All other fields are required
 - The "From" and "To" fields specify the IATA codes for the embarkation and destination airports
+- Note that for CSV import, the airport IATA code validation (see the section on the Database) is bypassed
 - The height is specified in feet
 - The date is specified in DD/MM/YYYY format
 - The year of manufacturer is calculated from the age, that is specified in years
 - It is only stored if the manufacturer and model are also specified
+
+## Airport IATA Codes
