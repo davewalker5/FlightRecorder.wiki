@@ -1,5 +1,7 @@
 ## Aircraft Sightings
 
+### Format
+
 - The following illustrates the format in which sightings are exported
 - It is also the format required for import of sightings from CSV files:
 
@@ -25,5 +27,18 @@ Flight,Airline,Registration,Serial Number,Manufacturer,Type,Age,From,To,Height,D
 - The date is specified in DD/MM/YYYY format
 - The year of manufacturer is calculated from the age, that is specified in years
 - It is only stored if the manufacturer and model are also specified
+
+### Import Sightings Using the Command Line Tool
+
+- To use the command line tool to import sightings, first build the tool as described in the "Command Line Tool" section of the Wiki
+- Then import them using the following command line:
+
+```bash
+dotnet run -- export sightings <sightings.csv>
+```
+
+- Where "sightings.csv" is the path to the file containing the sightings in CSV format, as described above
+- The data is appended to any existing data in the database
+- If an aircraft, airline, flight, manufacturer or model already exists, those records will be used in the new sighting data rather than creating duplicate records
 
 ## Airport IATA Codes
