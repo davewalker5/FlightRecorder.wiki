@@ -1,4 +1,4 @@
-## API
+## Flight Recorder API
 
 ### General Settings and Database Connection String
 
