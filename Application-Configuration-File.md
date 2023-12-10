@@ -2,8 +2,6 @@
 
 ## General Settings and Database Connection String
 
-- The following table summarises the
-
 | Section             | Key                 | Applies To | Purpose                                                                 |
 | ------------------- | ------------------- | ---------- | ----------------------------------------------------------------------- |
 | ApplicationSettings | LogFile             | Both       | Path and name of the log file. If this is blank, no log file is created |
