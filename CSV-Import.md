@@ -15,6 +15,7 @@ Flight,Airline,Registration,Serial Number,Manufacturer,Type,Age,From,To,Height,D
 "U2728","EasyJet","G-EZTH","3953","Airbus","A320-214","13","JER","MAN","30025","08/12/2023","Abingdon"
 ```
 
+- Note that all fields must be double quoted "..."
 - The following fields are optional and may be left blank:
   - Age
   - Serial number
