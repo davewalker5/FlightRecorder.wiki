@@ -48,3 +48,7 @@ The following data can be exported in CSV format:
 
 - Sightings
 - Airport code and country list
+
+## External API Integration
+
+- Integration with the AeroDataBox public API for flight, airport and aircraft details lookup is supported
