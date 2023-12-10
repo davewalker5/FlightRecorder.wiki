@@ -1,5 +1,3 @@
-## External API Configuration
-
 - The command line tool and web service include integration with the AeroDataBox public API for flight, airport and aircraft details lookup:
 
 [AeroDataBox](https://aerodatabox.com/)
