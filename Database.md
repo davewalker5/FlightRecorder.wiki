@@ -1,6 +1,6 @@
 ## Overview
 
-![Flight Recorder Database Diagram](https://raw.githubusercontent.com/davewalker5/FlightRecorder/master/diagrams/database-diagram.png)
+![Flight Recorder Database Diagram](https://github.com/davewalker5/FlightRecorder/blob/master/diagrams/database-diagram.png)
 
 Conceptually, the schema is broken down into the following groups:
 
@@ -118,7 +118,3 @@ The output should be similar to the following:
 Flight Recorder Database Management 1.5.0.0
 Applied the latest database migrations
 ```
-
-### Configuring Your Application Settings File
-
-Any application that wishes to use the database should have an appsettings.json file configured as described above with the "FlightRecorderDB" connection string pointing to a copy of the database created above.
