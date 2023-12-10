@@ -18,7 +18,7 @@ To run the Flight Recorder UI and the associated Web Service in Docker:
 
 When completed, the folder structure should look as follows:
 
-<img src="https://github.com/davewalker5/FlightRecorder/blob/master/diagrams/flight-recorder-folder.png" alt="Flight Recorder Folder" width="600">
+<img src="https://github.com/davewalker5/FlightRecorder/blob/main/diagrams/flight-recorder-folder.png" alt="Flight Recorder Folder" width="600">
 
 ## RapidAPI Key
 
