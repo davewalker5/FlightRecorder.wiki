@@ -57,4 +57,4 @@ Each sighting is associated with a location, an aircraft and a flight and has ad
 
 ## Security Implementation
 
-The registered users for the application are held in the User table. The contents of the table are used to authenticate users via the [associated REST API](https://github.com/davewalker5/FlightRecorderDb/wiki/REST-API).
+The registered users for the application are held in the User table. The contents of the table are used to authenticate users via the REST API.
