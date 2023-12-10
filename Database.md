@@ -1,6 +1,6 @@
 ## Overview
 
-![Flight Recorder Database Diagram](https://github.com/davewalker5/FlightRecorder/blob/master/diagrams/database-diagram.png)
+![Flight Recorder Database Diagram](https://github.com/davewalker5/FlightRecorder/blob/main/diagrams/database-diagram.png)
 
 Conceptually, the schema is broken down into the following groups:
 
