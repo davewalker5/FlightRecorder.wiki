@@ -35,7 +35,7 @@ Flight,Airline,Registration,Serial Number,Manufacturer,Type,Age,From,To,Height,D
 - Then import them using the following command line:
 
 ```bash
-dotnet run -- export sightings <sightings.csv>
+dotnet run -- import sightings <sightings.csv>
 ```
 
 - Where "sightings.csv" is the path to the file containing the sightings in CSV format, as described above
@@ -67,7 +67,7 @@ Code,Name,Country
 - Then import them using the following command line:
 
 ```bash
-dotnet run -- export airports <airports.csv>
+dotnet run -- import airports <airports.csv>
 ```
 
 - Where "airports.csv" is the path to the file containing the sightings in CSV format, as described above
