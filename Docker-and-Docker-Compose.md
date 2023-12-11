@@ -52,8 +52,8 @@ services:
     image: davewalker5/flightrecorderapisqlite:latest
     restart: always
     volumes:
-      - C:\FlightRecorder:/var/opt/flightrecorder.api-1.7.0.0/
-      - C:\FlightRecorder\rapidapi.key:/opt/flightrecorder.api-1.7.0.0/rapidapi.key
+      - C:\FlightRecorder:/var/opt/flightrecorder.api-1.8.0.0/
+      - C:\FlightRecorder\rapidapi.key:/opt/flightrecorder.api-1.8.0.0/rapidapi.key
     networks:
       - flightrecorder-network
 
@@ -85,7 +85,7 @@ C:\FlightRecorder>docker compose --project-directory . up -d
 - With the application running, browsing to the following URL should show the login page:
 
 ```
-http://localhost:3
+http://localhost:8083
 ```
 
 - Replace the port number, 8083, with the port used for the "flight-ui" in the Docker Compose file
