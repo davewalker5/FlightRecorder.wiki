@@ -10,7 +10,7 @@
     - Aircraft registration number
     - Date
   - Report on the sightings data and export those reports in CSV format
-  - For-based management of all the database entities
+  - Form-based management of all the database entities
   - Export of sightings and airport IATA code lists in CSV format
 - The GUI uses the associated web service to access the data
 
