@@ -29,7 +29,7 @@ When completed, the folder structure should look as follows:
 
 ## Create the Docker Compose file
 
-- The following is an example Docker Compose file that can be used to run the Music Catalogue service and UI from the published Docker images
+- The following is an example Docker Compose file that can be used to run the Flight Recorder service and UI from the published Docker images
 - It should be saved as "docker-compose.yml" in the folder containing the other files, created in the previous steps
 
 ```yaml
