@@ -47,5 +47,3 @@
 | Flight   | Endpoint used to retrieve flight details given a flight number and, optionally, a date                  |
 | Airport  | Endpoint used to retrieve airport details given an airport IATA code                                    |
 | Aircraft | Endpoint used to retrieve aircraft details given an aircraft registration number or 24-bit ICAO address |
-
-## Flight Recorder Manager Command Line Tool
