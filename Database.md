@@ -93,7 +93,7 @@ dotnet run
 The output from the "run" command should look similar to the following:
 
 ```
-Flight Recorder Database Management 1.5.0.0
+Flight Recorder Database Management 1.6.0.0
 
 Usage:
 
@@ -115,8 +115,21 @@ dotnet run -- update
 The output should be similar to the following:
 
 ```
-Flight Recorder Database Management 1.5.0.0
+Flight Recorder Database Management 1.6.0.0
 Applied the latest database migrations
+```
+
+Add a user to the database using the manager with the "add" option, providing the required username and password:
+
+```bash
+dotnet run -- add someuser <password>
+```
+
+The output should look similar to the following:
+
+```
+Flight Recorder Database Management 1.6.0.0
+Added user someuser
 ```
 
 ### Airport IATA Codes
