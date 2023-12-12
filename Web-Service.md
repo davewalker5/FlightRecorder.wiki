@@ -13,7 +13,7 @@
   - Looking up flights, aircraft and airports via the external APIs
   - Generating reports and exporting them in CSV format
   - Exporting sightings and airport lists in CSV format
-- Swagger documentation exposed at:
+- Swagger documentation is exposed at:
 
 ```
 /swagger/index.html
