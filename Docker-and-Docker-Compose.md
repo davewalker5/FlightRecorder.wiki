@@ -51,9 +51,11 @@ services:
     container_name: flightrecorderservice
     image: davewalker5/flightrecorderapisqlite:latest
     restart: always
+    ports:
+      - "8093:80"
     volumes:
-      - C:\FlightRecorder:/var/opt/flightrecorder.api-1.8.0.0/
-      - C:\FlightRecorder\rapidapi.key:/opt/flightrecorder.api-1.8.0.0/rapidapi.key
+      - C:\OneDrive\Documents\Aviation\FlightRecorder\Data:/var/opt/flightrecorder.api-1.9.0.0/
+      - C:\MyApps\FlightRecorder\rapidapi.key:/opt/flightrecorder.api-1.9.0.0/rapidapi.key
     networks:
       - flightrecorder-network
 
