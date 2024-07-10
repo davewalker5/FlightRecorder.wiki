@@ -55,9 +55,15 @@ Each sighting is associated with a location, an aircraft and a flight and has ad
 | -------- | -------------------- |
 | Sighting | The sighting records |
 
-## Security Implementation
+## Security and User Attribute Implementation
 
-The registered users for the application are held in the User table. The contents of the table are used to authenticate users via the REST API.
+The contents of the User table are used to authenticate users via the REST API.
+
+| Table                | Description                                    |
+| -------------------- | ---------------------------------------------- |
+| User                 | List of registered users and password hashes   |
+| User_Attribute       | Available per-user attributes                  |
+| User_Attribute_Value | Maps users to values for their user attributes |
 
 ## In-Memory Database
 
@@ -141,3 +147,36 @@ Added user someuser
   - Using the command line tool to upload a CSV file containing the codes
 - The second option is more convenient as it can be used to set up the airport codes for which flights are likely to be encountered, initially
 - Data import is covered in the section on "CSV Import"
+
+### Per-User Attributes
+
+The application supports the following per-user attributes:
+
+| Attribute Name   | Purpose                               |
+| ---------------- | ------------------------------------- |
+| Default Location | Default location for adding sightings |
+
+There is currently no UI for maintaining user attributes, so they must be added directly in the SQLite database:
+
+- Create the user(s)
+- Set up the locations using the data maintenance pages in the UI
+- Insert a record in the "USER_ATTRIBUTE" table as follows:
+
+```sql
+INSERT INTO USER_ATTRIBUTE (Id, Name) VALUES (1, 'Default Location');
+```
+
+- Insert a record for each user that should have a default location, as follows:
+
+```sql
+INSERT INTO USER_ATTRIBUTE_VALUE(Id, User_Id, User_Attribute_Id, Value)
+VALUES (id, user_id, 1, location_id);
+```
+
+- Where:
+
+| Place Holder | Description                                                                           |
+| ------------ | ------------------------------------------------------------------------------------- |
+| id           | An integer starting at 1 and increasing by 1 for each record inserted                 |
+| user_id      | The ID of the user (from the USER table) with which the attribute value is associated |
+| location_id  | The ID of the location to be set as the default for the user                          |
