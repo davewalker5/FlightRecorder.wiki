@@ -54,8 +54,8 @@ services:
     ports:
       - "8093:80"
     volumes:
-      - C:\OneDrive\Documents\Aviation\FlightRecorder\Data:/var/opt/flightrecorder.api-1.9.1.0/
-      - C:\MyApps\FlightRecorder\rapidapi.key:/opt/flightrecorder.api-1.9.1.0/rapidapi.key
+      - C:\OneDrive\Documents\Aviation\FlightRecorder\Data:/var/opt/flightrecorder.api-1.10.0.0/
+      - C:\MyApps\FlightRecorder\rapidapi.key:/opt/flightrecorder.api-1.10.0.0/rapidapi.key
     networks:
       - flightrecorder-network
 
