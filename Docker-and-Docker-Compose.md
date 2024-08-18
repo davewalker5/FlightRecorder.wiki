@@ -54,8 +54,8 @@ services:
     ports:
       - "8093:80"
     volumes:
-      - C:\MyApps\FlightRecorder\Data:/var/opt/flightrecorder.api-1.11.1.0/
-      - C:\MyApps\FlightRecorder\rapidapi.key:/opt/flightrecorder.api-1.11.1.0/rapidapi.key
+      - C:\MyApps\FlightRecorder:/var/opt/flightrecorder.api/
+      - C:\MyApps\FlightRecorder\rapidapi.key:/var/opt/flightrecorder.api/rapidapi.key
     networks:
       - flightrecorder-network
 
@@ -65,7 +65,12 @@ networks:
 ```
 
 - Make sure the "flight-ui" port number, 8083 in this example, is an unused port on the local machine
-- The example assumes that the key and configuration files are in the local folder C:\FlightRecorder
+- The example assumes that the Docker Compose file, database and RapidAPI key files are in the following folder:
+
+```
+C:\MyApps\FlightRecorder
+```
+
 - This should be changed as appropriate
 - To start the application, open a terminal window, change to the folder and run the following command:
 
