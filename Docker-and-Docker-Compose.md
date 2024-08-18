@@ -55,7 +55,6 @@ services:
       - "8093:80"
     volumes:
       - C:\MyApps\FlightRecorder:/var/opt/flightrecorder.api/
-      - C:\MyApps\FlightRecorder\rapidapi.key:/var/opt/flightrecorder.api/rapidapi.key
     networks:
       - flightrecorder-network
 
