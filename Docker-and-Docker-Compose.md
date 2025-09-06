@@ -39,6 +39,7 @@ services:
   flight-ui:
     container_name: flightrecordermvc
     image: davewalker5/flightrecordermvc:latest
+    platform: linux/amd64
     restart: always
     ports:
       - "8083:80"
@@ -50,6 +51,7 @@ services:
   flight-api:
     container_name: flightrecorderservice
     image: davewalker5/flightrecorderapisqlite:latest
+    platform: linux/amd64
     restart: always
     ports:
       - "8093:80"
