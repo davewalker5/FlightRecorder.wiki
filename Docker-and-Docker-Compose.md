@@ -41,6 +41,8 @@ services:
     image: davewalker5/flightrecordermvc:latest
     platform: linux/amd64
     restart: always
+    environment:
+      - ADSB_TRACKER_HUB_URL=https://localhost:8089/hubs/aircraft
     ports:
       - "8083:80"
     networks:
@@ -66,6 +68,8 @@ networks:
 ```
 
 - Make sure the "flight-ui" port number, 8083 in this example, is an unused port on the local machine
+- The ADSB_TRACKER_HUB_URL environment variable supplies the URL for the SignalR hub for the [ADS-B-BaseStationReader](https://github.com/davewalker5/ADS-B-BaseStationReader) Tracker Hub, if that integration is required
+- If it's not required, then the environment section can be removed or the environment variable left blank
 - The example assumes that the Docker Compose file, database and RapidAPI key files are in the following folder:
 
 ```
