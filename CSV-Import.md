@@ -6,17 +6,18 @@
 - It is also the format required for import of sightings from CSV files:
 
 ```
-Flight,Airline,Registration,Serial Number,Manufacturer,Type,Age,From,To,Height,Date,Location,My Flight
-"KL713","KLM","PH-BQG","32704","Boeing","777-206(ER)","18","AMS","PBM","34000","08/12/2023","Abingdon","False"
-"KL758","KLM","PH-BKG","42508","Boeing","787-10 Dreamliner","3","PTY","AMS","39000","08/12/2023","Abingdon","False"
-"AC870","Air Canada","C-FNNQ","43251","Boeing","777-333(ER)","9","YUL","CDG","37000","08/12/2023","Abingdon","False"
-"AC872","Air Canada","C-FIUW","35249","Boeing","777-333(ER)","15","YYZ","CDG","35000","08/12/2023","Abingdon","True"
-"NJE372D","NetJets Europe","CS-LAS","680A0015","Cessna","680A Citation Latitude","8","OXF","GVA","29650","08/12/2023","Abingdon","False"
-"U2728","EasyJet","G-EZTH","3953","Airbus","A320-214","13","JER","MAN","30025","08/12/2023","Abingdon","False"
+Callsign,Flight,Airline,Address,Registration,Serial Number,Manufacturer,Type,Age,From,To,Height,Date,Location,My Flight
+"KLM195","KL713","KLM","48436E","PH-BQG","32704","Boeing","777-206(ER)","18","AMS","PBM","34000","08/12/2023","Abingdon","False"
+"KLM758","KL758","KLM","485E2D","PH-BKG","42508","Boeing","787-10 Dreamliner","3","PTY","AMS","39000","08/12/2023","Abingdon","False"
+"","AC870","Air Canada","C023B7","C-FNNQ","43251","Boeing","777-333(ER)","9","YUL","CDG","37000","08/12/2023","Abingdon","False"
+"ACA2","AC872","Air Canada","C0173F","C-FIUW","35249","Boeing","777-333(ER)","15","YYZ","CDG","35000","08/12/2023","Abingdon","True"
+"NJE372D","NJE372D","NetJets Europe","","CS-LAS","680A0015","Cessna","680A Citation Latitude","8","OXF","GVA","29650","08/12/2023","Abingdon","False"
+"","U2728","EasyJet","406012","G-EZTH","3953","Airbus","A320-214","13","JER","MAN","30025","08/12/2023","Abingdon","False"
 ```
 
 - Note that all fields must be double quoted "..."
 - The following fields are optional and may be left blank:
+  - Callsign
   - Age
   - Serial number
   - Manufacturer
