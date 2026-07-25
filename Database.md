@@ -24,11 +24,11 @@ The "Sighting" group consists of the following sub-groups:
 
 Each aircraft is associated with with a named model that, in turn, is associated with a named manufacturer. Multiple aircraft may be associated with a single model and multiple models may be associated with a single manufacturer:
 
-| Table        | Description                                                 |
-| ------------ | ----------------------------------------------------------- |
-| Manufacturer | Named manufacturer details                                  |
-| Model        | Named models, each associated with a manufacturer           |
-| Aircraft     | Aircraft registration details, each associated with a model |
+| Table        | Description                                                                         |
+| ------------ | ----------------------------------------------------------------------------------- |
+| Manufacturer | Named manufacturer details                                                          |
+| Model        | Named models, each associated with a manufacturer                                   |
+| Aircraft     | Aircraft ICAO 24-bit address and registration details, each associated with a model |
 
 ## Location Information
 
@@ -42,10 +42,10 @@ Sightings are made at named locations. Multiple sightings may be associated with
 
 Each flight has a number and route and is operated by a named airline:
 
-| Table   | Description                                                    |
-| ------- | -------------------------------------------------------------- |
-| Flight  | Flight numbers, points of embarkation and destination airports |
-| Airline | Named airlines                                                 |
+| Table   | Description                                                               |
+| ------- | ------------------------------------------------------------------------- |
+| Flight  | Flight callsigns, numbers, points of embarkation and destination airports |
+| Airline | Named airlines                                                            |
 
 ## Sighting Details
 
