@@ -1,5 +1,3 @@
-# Aircraft ICAO Address Import
-
 ## Overview
 
 The aircraft ICAO address import tool fills missing 24-bit ICAO addresses on existing Flight Recorder aircraft. It matches aircraft registrations against an ADS-B BaseStation Reader SQLite database.
